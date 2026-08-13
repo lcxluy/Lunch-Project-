@@ -1,0 +1,175 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eee;
+  font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.phone {
+  width: 360px;
+  background: white;
+  border: 3px solid black;
+  border-radius: 32px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid black;
+  padding-bottom: 12px;
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.header-bell {
+  font-size: 24px;
+}
+
+.profile-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-username {
+  font-weight: bold;
+  margin: 0 0 8px;
+}
+
+.profile-bio {
+  margin: 0;
+  color: #333;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  background: #ffd6e8;
+}
+
+.tabs {
+  display: flex;
+  background: #f2f2f2;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tab-active {
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+}
+
+.place-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.place-empty {
+  text-align: center;
+  color: #999;
+  padding: 24px 0;
+}
+
+.place-card {
+  background: #f6f4fb;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.place-name {
+  font-weight: bold;
+  margin: 0 0 12px;
+}
+
+.place-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.place-photos {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+
+.place-photo {
+  width: 60px;
+  height: 60px;
+  border: 2px solid black;
+  border-radius: 10px;
+  background: white;
+}
+
+.place-rating {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.place-star {
+  font-size: 48px;
+  filter: drop-shadow(0 0 0 black);
+}
+
+.place-rating-number {
+  position: absolute;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  border-top: 2px solid black;
+  padding-top: 12px;
+}
+
+.bottom-nav-icon {
+  width: 44px;
+  height: 44px;
+  border: 2px solid;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}

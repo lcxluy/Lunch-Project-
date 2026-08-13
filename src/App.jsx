@@ -1,0 +1,44 @@
+import { useState } from 'react'
+import Header from './components/Header.jsx'
+import ProfileInfo from './components/ProfileInfo.jsx'
+import Tabs from './components/Tabs.jsx'
+import PlaceList from './components/PlaceList.jsx'
+import BottomNav from './components/BottomNav.jsx'
+
+const VISITED_PLACES = [
+  { name: 'Zoomak', photoCount: 2, rating: 9.8 },
+  { name: 'Suyo Modern Peruvian', photoCount: 3, rating: 9.6 },
+  { name: 'Viet Sub', photoCount: 1, rating: 10.0 },
+]
+
+const SAVED_PLACES = []
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState('potato')
+  let places;
+
+  switch (activeTab) {
+    case 'visited':
+      places = VISITED_PLACES
+      break
+    case 'saved':
+      places = SAVED_PLACES
+      break
+    default:
+      places = [{ name: 'Lucy', photoCount: 3, rating: -1 }, { name: 'Matilda', photoCount: 0, rating: -1 }]
+  }
+
+  return (
+    <div className="phone">
+      <Header />
+      <ProfileInfo
+        username="@lucyseats"
+        bio="here for a good time, not a long time"
+        avatarEmoji="🏃"
+      />
+      <Tabs activeTab={activeTab} onChange={setActiveTab} />
+      <PlaceList places={places} />
+      <BottomNav />
+    </div>
+  )
+}
