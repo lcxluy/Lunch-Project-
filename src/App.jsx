@@ -4,6 +4,7 @@ import ProfileInfo from './components/ProfileInfo.jsx'
 import Tabs from './components/Tabs.jsx'
 import PlaceList from './components/PlaceList.jsx'
 import BottomNav from './components/BottomNav.jsx'
+import PlaceCount from './components/PlaceCount.jsx'
 
 const VISITED_PLACES = [
   { name: 'Zoomak', photoCount: 2, rating: 9.8 },
@@ -12,6 +13,7 @@ const VISITED_PLACES = [
 ]
 
 const SAVED_PLACES = []
+
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('potato')
@@ -24,6 +26,9 @@ export default function App() {
     case 'saved':
       places = SAVED_PLACES
       break
+    case 'top':
+        places = VISITED_PLACES.filter(p => p.rating >= 9.7).sort((a, b) => b.rating - a.rating)
+        break
     default:
       places = [{ name: 'Lucy', photoCount: 3, rating: -1 }, { name: 'Matilda', photoCount: 0, rating: -1 }]
   }
@@ -37,6 +42,7 @@ export default function App() {
         avatarEmoji="🏃"
       />
       <Tabs activeTab={activeTab} onChange={setActiveTab} />
+      <PlaceCount count={places.length} />
       <PlaceList places={places} />
       <BottomNav />
     </div>

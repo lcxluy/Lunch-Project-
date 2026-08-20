@@ -2,6 +2,7 @@ const TABS = [
   { key: 'visited', label: 'Visited', icon: '🍽️' },
   { key: 'saved', label: 'Saved', icon: '💗' },
   { key: 'potato', label: 'Potato', icon: '🥔' },
+  {key: 'top', label: 'Top Rated', icon: '🏆'}
 ]
 
 export default function Tabs({ activeTab, onChange }) {
