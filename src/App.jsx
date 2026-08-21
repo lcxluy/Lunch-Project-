@@ -12,10 +12,7 @@ const VISITED_PLACES = [
   { name: 'Viet Sub', photoCount: 1, rating: 10.0 },
 ]
 
-
-
 const SAVED_PLACES = []
-
 
 
 export default function App() {
@@ -26,16 +23,20 @@ export default function App() {
 
   switch (activeTab) {
     case 'visited':
-      places = VISITED_PLACES
+      places = visitedPlaces
       break
     case 'saved':
       places = SAVED_PLACES
       break
     case 'top':
-        places = VISITED_PLACES.filter(p => p.rating >= 9.7).sort((a, b) => b.rating - a.rating)
+        places = visitedPlaces.filter(p => p.rating >= 9.7).sort((a, b) => b.rating - a.rating)
         break
     default:
       places = [{ name: 'Lucy', photoCount: 3, rating: -1 }, { name: 'Matilda', photoCount: 0, rating: -1 }]
+  }
+
+  function handleDeletePlace(name) {
+    setVisitedPlaces(visitedPlaces.filter((p) => p.name !== name))
   }
 
   return (
@@ -46,8 +47,8 @@ export default function App() {
     placeholder="New place name"
     />
     <button onClick={() => {
-        if (!newPlaceName) return
-        setVisitedPlaces([...visitedPlaces, {name: newPlaceName, photoCount: 4, rating: -1}])
+        if (!newPlaceName) return;
+        setVisitedPlaces([...visitedPlaces, { name: newPlaceName, photoCount: 1, rating: -1 } ])
         setNewPlaceName('')
     }}>
         Add
@@ -60,7 +61,7 @@ export default function App() {
       />
       <Tabs activeTab={activeTab} onChange={setActiveTab} />
       <PlaceCount count={places.length} />
-      <PlaceList places={places} />
+      <PlaceList places={places} onDelete={handleDeletePlace} />
       <BottomNav />
     </div>
   )
